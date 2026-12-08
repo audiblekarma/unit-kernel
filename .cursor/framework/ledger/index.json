@@ -185,6 +185,12 @@
       "kind": "fact",
       "when": "asking what repository this checkout is",
       "portable": false
+    },
+    {
+      "id": "L0036",
+      "kind": "fact",
+      "when": "asking what this kernel can do and the advantage of using it",
+      "portable": false
     }
   ]
 }
