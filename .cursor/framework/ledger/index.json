@@ -179,6 +179,30 @@
       "kind": "decision",
       "when": "naming the GitHub repository for the portable kernel",
       "portable": true
+    },
+    {
+      "id": "L0035",
+      "kind": "fact",
+      "when": "asking what repository this checkout is",
+      "portable": false
+    },
+    {
+      "id": "L0036",
+      "kind": "fact",
+      "when": "asking what this kernel can do and the advantage of using it",
+      "portable": false
+    },
+    {
+      "id": "L0037",
+      "kind": "fact",
+      "when": "asking whether this kernel can be used for accounting",
+      "portable": false
+    },
+    {
+      "id": "L0038",
+      "kind": "fact",
+      "when": "asking whether this copy has become usable for accounting",
+      "portable": false
     }
   ]
 }
