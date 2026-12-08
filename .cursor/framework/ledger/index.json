@@ -179,6 +179,12 @@
       "kind": "decision",
       "when": "naming the GitHub repository for the portable kernel",
       "portable": true
+    },
+    {
+      "id": "L0035",
+      "kind": "fact",
+      "when": "asking what repository this checkout is",
+      "portable": false
     }
   ]
 }
