@@ -197,6 +197,12 @@
       "kind": "fact",
       "when": "asking whether this kernel can be used for accounting",
       "portable": false
+    },
+    {
+      "id": "L0038",
+      "kind": "fact",
+      "when": "asking whether this copy has become usable for accounting",
+      "portable": false
     }
   ]
 }
