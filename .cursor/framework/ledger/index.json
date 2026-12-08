@@ -191,6 +191,12 @@
       "kind": "fact",
       "when": "asking what this kernel can do and the advantage of using it",
       "portable": false
+    },
+    {
+      "id": "L0037",
+      "kind": "fact",
+      "when": "asking whether this kernel can be used for accounting",
+      "portable": false
     }
   ]
 }
