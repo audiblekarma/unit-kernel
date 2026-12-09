@@ -179,6 +179,12 @@
       "kind": "decision",
       "when": "naming the GitHub repository for the portable kernel",
       "portable": true
+    },
+    {
+      "id": "L0035",
+      "kind": "insight",
+      "when": "checking what a cost-allocation meeting decided, with names anonymized into a graph",
+      "portable": false
     }
   ]
 }

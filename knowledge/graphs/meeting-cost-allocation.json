@@ -1,0 +1,518 @@
+{
+  "id": "kg:meeting:cost-allocation:001",
+  "schema": "meeting-graph/1",
+  "anonymized": true,
+  "real_names_stored": false,
+  "language": "ja",
+  "source": {
+    "kind": "asr-transcript",
+    "meeting": "meeting:weekly-001",
+    "meeting_date": null,
+    "meeting_date_status": "unknown",
+    "transcript_received_at": "2026-12-09",
+    "note": "受信日は会議日ではない。昨日、当日、来週、11月から、昨年10月は、絶対日に直さない。2024年4月と、1月で3年、だけは発言どおりの暦である。"
+  },
+  "status_legend": {
+    "decided": "その場で行うと確定した、当面の指示または合意",
+    "announced": "議論せず、既にそうしてあると告知したこと",
+    "commitment": "人が引き受けた行動。会社規則ではない",
+    "intent": "頼むつもり、または聞くかもしれない、で止まっている",
+    "open": "未決。見通しや未言及を含む",
+    "fact": "述べられた観察。決定ではない",
+    "biographical": "自己紹介。決定ではない",
+    "aside": "決定に使わない雑談",
+    "ambiguous": "話者、指示対象、または語が特定できない",
+    "asr-repair": "聞き取りを意味へ直した修復。元の語は保存しない"
+  },
+  "how_to_read": [
+    "先に verification.decided を見る。",
+    "次に verification.open を見る。",
+    "status が decided 以外の claim は、決まったことに数えない。",
+    "人物と顧客の結びは edges を見る。",
+    "別名はこのファイルの中だけで安定する。実名へ戻す表は無い。"
+  ],
+  "verification": {
+    "question": "この会議で何を決めたか",
+    "verdict": "チームの当面の時間の付け方は決まった。会社の請求規則と、顧客Gの過去分の付け替えは決まっていない。",
+    "decided": [
+      "c-d-production",
+      "c-d-coe",
+      "c-d-notes",
+      "c-d-cadence",
+      "c-d-granularity",
+      "c-d-exception",
+      "c-d-bench",
+      "c-d-other-tag",
+      "c-d-comment-account",
+      "c-tab-no-fte"
+    ],
+    "announced_or_commitment": [
+      "c-lds-optional",
+      "c-weekly",
+      "c-tab-fix",
+      "c-gmed-followup",
+      "c-provisional",
+      "c-g-not-performance"
+    ],
+    "open": [
+      "c-no-company-policy",
+      "c-g-gap",
+      "c-training-gap-leaning",
+      "c-historical-reclass",
+      "c-production-undefined",
+      "c-unasked-work",
+      "c-training-allotment",
+      "c-comment-scope-other",
+      "c-redesign-intent",
+      "c-g-may-ask"
+    ],
+    "do_not_count_as_decided": "ambiguous、biographical、aside、fact、intent、asr-repair"
+  },
+  "nodes": [
+    {"id": "meeting:weekly-001", "type": "meeting", "label": "週1のチーム会", "note": "カレンダー上は既にある。この回からほぼ守る、と進行役が言った。"},
+    {"id": "person:chair", "type": "person", "label": "進行役", "name_in_transcript": false, "note": "月次の配賦を作る。このチームの時間の付け先を決める側。氏名は出ていない。"},
+    {"id": "person:k", "type": "person", "label": "参加者K", "note": "班L。この会は任意。言語モデル実務の責任者。この回は残って聞いた。"},
+    {"id": "person:j", "type": "person", "label": "参加者J", "note": "この回でチームへ迎えた。顧客Pを、ある言語の需要のため支援する。"},
+    {"id": "person:u", "type": "person", "label": "参加者U", "note": "医療案件の説明時間を進行役へ既に話していた。顧客側の障害時の付け先を確認した。"},
+    {"id": "person:r", "type": "person", "label": "参加者R", "note": "中核拠点が、どのタグかを確認した。"},
+    {"id": "person:t", "type": "person", "label": "参加者T", "note": "未配属ベンチの備考を補足した。顧客Gの時間差を、進行役と聞く側に名が挙がった。"},
+    {"id": "person:a", "type": "person", "label": "参加者A", "note": "参加者Jの最初の上長。タブが無い人への呼びかけとして出た。同一視は曖昧。"},
+    {"id": "person:n", "type": "person", "label": "参加者N", "note": "終盤に来た。発言は無い。"},
+    {"id": "person:e", "type": "person", "label": "参加者E", "note": "表の作り直しを頼む相手。出席したかは不明。受諾も不明。"},
+    {"id": "person:m", "type": "person", "label": "参加者M", "note": "参加者Jと同時期の入社として出た。この会にいたかは不明。"},
+    {"id": "person:q", "type": "person", "label": "発言者Q", "name_in_transcript": false, "note": "参加者Jを、この場で知らないのは自分だけだと言った。氏名トークンは無い。"},
+    {"id": "person:x", "type": "person", "label": "第三者X", "status": "ambiguous", "note": "発言者Qと同じ案件にいない人、に聞こえる。人名か別語かは不明。出席は不明。"},
+    {"id": "org:employer", "type": "org", "label": "雇用主", "note": "参加者Jは2024年4月から。参加者Kは、ある年の1月で3年になる。"},
+    {"id": "org:coe", "type": "org", "label": "中核拠点", "note": "center of excellence。生産以外の待ちの請求先。タグは未配属ベンチ、通常はその他。"},
+    {"id": "team:l", "type": "team", "label": "班L", "note": "この週1会の参加は任意。略称の中身は展開しない。トークンは保存しない。"},
+    {"id": "account:g", "type": "account", "label": "顧客G", "note": "11月以降にこのチームが働いた一連の案件の親。年は不明。全日請求と作業分請求がずれている。"},
+    {"id": "account:m", "type": "account", "label": "顧客M", "note": "進行役と参加者Jが以前長く協働。参加者Jは昨年10月に戻り、品質リードのあと方針リード。"},
+    {"id": "account:p", "type": "account", "label": "顧客P", "note": "参加者Jが今支援。タブを直す相手も、ここへ全日では入れない。"},
+    {"id": "account:ap", "type": "account", "label": "顧客Ap", "note": "参加者Jが短期間、借り出しで支援。本籍の配属ではない。"},
+    {"id": "project:gmed", "type": "project", "label": "案件G医", "note": "顧客Gの医療。未訓練の医師団へ、このチームが案件を説明した。"},
+    {"id": "project:s", "type": "project", "label": "案件S", "note": "参加者Jが担当し、ある言語の品質確認もした。終了済み。"},
+    {"id": "project:si", "type": "project", "label": "案件SI", "note": "顧客M側。参加者Jが方針リードとして、このチームに来るまで担当。名称は保存しない。"},
+    {"id": "project:example", "type": "project", "label": "案件例", "status": "ambiguous", "note": "全日請求の例えとして一度出た。実在か、顧客Gの配下かは不明。名称は保存しない。"},
+    {"id": "ref:prior-place", "type": "referent", "label": "以前の場所", "status": "ambiguous", "note": "多くの人が参加者Jを知る場所、として進行役が言った。チーム、案件、アカウントのどれかは不明。参加者Jの経歴には、その語は出ない。名称は保存しない。"},
+    {"id": "artifact:report", "type": "artifact", "label": "月次配賦", "note": "進行役が毎月作る。時間を中核拠点と案件へ分ける。この会の唯一の議題。"},
+    {"id": "artifact:tracker", "type": "artifact", "label": "時間トラッカー", "note": "日末更新は可。内訳は細かくする。参加者A用のタブは検証で壊れ、進行役が消した。当日直す。"},
+    {"id": "tag:bench", "type": "tag", "label": "未配属ベンチ", "note": "中核拠点として使ってよい。使うときは備考に顧客を書く。"},
+    {"id": "tag:other", "type": "tag", "label": "その他", "note": "通常は中核拠点。使ってよい。備考規則は、このタグへは明示されていない。"},
+    {"id": "concept:billing-fte", "type": "concept", "label": "全日請求", "note": "その案件の人として、一日ぶんを案件へ付ける。進行役が顧客Gでこれまでやっていた。これからは使わない。"},
+    {"id": "concept:billing-ic", "type": "concept", "label": "作業分請求", "note": "した作業と、割り当てた研修だけを請求する見方。相手側の見方として述べられた。"},
+    {"id": "concept:production", "type": "concept", "label": "生産時間", "note": "案件へ付けてよい時間。定義は無い。待ちや手空きではない、という対比だけがある。"},
+    {"id": "concept:cross-team", "type": "concept", "label": "部門をまたぐ協働", "note": "誰へ請求するかの会社規則が無い。進行役が、問題の根だと言った。"}
+  ],
+  "claims": [
+    {
+      "id": "c-agenda",
+      "status": "fact",
+      "text": "議題は、変わり続ける配賦だけだった。進行役が場を開けたあと、文字起こし上、別の議題は出ていない。",
+      "by": "person:chair",
+      "confidence": "medium",
+      "limit": "無言は、懸念が無かった証明ではない。"
+    },
+    {
+      "id": "c-welcome",
+      "status": "announced",
+      "text": "参加者Jがこのチームに入った。進行役は顧客Mで長く一緒に働いた、と歓迎した。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-no-company-policy",
+      "status": "open",
+      "text": "部門をまたぐ協働を誰へ請求するか、会社の既定方針は無い。これまではその場の判断だった。",
+      "by": "person:chair",
+      "confidence": "high",
+      "limit": "この会でも、会社方針としては決まっていない。根の問題として残る。"
+    },
+    {
+      "id": "c-two-issues",
+      "status": "fact",
+      "text": "進行役は問題を二つに分けた。一つは顧客Gの11月以降。もう一つは、会社方針が無いこと。",
+      "by": "person:chair",
+      "confidence": "high",
+      "limit": "11月の年は不明。"
+    },
+    {
+      "id": "c-past-fte",
+      "status": "fact",
+      "text": "進行役は、この人たちを全日の所属として扱い、案件例のように一日ぶんをその案件へ付けていた。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-other-side-ic",
+      "status": "fact",
+      "text": "相手側は、作業した分と、割り当てた研修だけを請求する見方をしていた。",
+      "by": "person:chair",
+      "confidence": "medium",
+      "limit": "相手側が顧客Gの請求者か、社内の請求担当かは断定しない。"
+    },
+    {
+      "id": "c-past-granularity",
+      "status": "fact",
+      "text": "進行役は以前、内訳の細かさを求めない、と言っていた。この回でそれを撤回した。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-d-production",
+      "status": "decided",
+      "text": "これからは、生産の時間だけを案件へ付ける。",
+      "by": "person:chair",
+      "confidence": "high",
+      "scope": "このチームのこれからの記録。会社の恒久規則ではない。",
+      "restated": true
+    },
+    {
+      "id": "c-d-coe",
+      "status": "decided",
+      "text": "生産以外は中核拠点へ付ける。例は、指示を一時間待つこと、待ち行列が空で待つこと、手空きである。",
+      "by": "person:chair",
+      "confidence": "high",
+      "scope": "当面。例外は c-d-exception。"
+    },
+    {
+      "id": "c-d-notes",
+      "status": "decided",
+      "text": "待ちや手空きを付けるとき、メモに、どこで、なぜ、を書く。応答の遅れと、待ち行列が空だったことも書く。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-d-cadence",
+      "status": "decided",
+      "text": "記録の入力は、一日の終わりでもよい。変えるのは入力時刻ではなく、内訳である。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-d-granularity",
+      "status": "decided",
+      "text": "生産の時間と、遅れの時間を分けて記録する。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-provisional",
+      "status": "announced",
+      "text": "トラッカーに求めるものは、会社の請求の決まり方に合わせて変わる。今の付け方は最終形ではない。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-d-exception",
+      "status": "decided",
+      "text": "顧客側の技術上の問題で、頼まれて、後で道具へ入れる案を考える時間は、その顧客へ付ける。生産とは分ける。メモに、何をしたかと、頼まれたことを書く。",
+      "by": "person:u",
+      "accepted_by": "person:chair",
+      "confidence": "medium",
+      "sequence": "最初の二点のあとで追加された。中核拠点へ寄せる既定の例外である。",
+      "limit": "進行役は請求先を、自分の語では繰り返していない。参加者Uの「その顧客へ」を、二度の了承で受けた。頼まれた作業に限る読みは、メモに頼まれたことを書け、から来る。"
+    },
+    {
+      "id": "c-d-bench",
+      "status": "decided",
+      "text": "中核拠点は、未配属ベンチのタグでよい。",
+      "by": "person:r",
+      "accepted_by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-d-other-tag",
+      "status": "decided",
+      "text": "その他も、通常は中核拠点であり、使ってよい。タグはまだ一つに固定しない。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-d-comment-account",
+      "status": "decided",
+      "text": "未配属ベンチを使うときは、備考に、どの顧客にいたかを書く。例として顧客Gと顧客Pが挙がった。",
+      "by": "person:t",
+      "accepted_by": "person:chair",
+      "confidence": "high",
+      "scope": "未配属ベンチについて言われた。"
+    },
+    {
+      "id": "c-comment-scope-other",
+      "status": "open",
+      "text": "その他タグのときも備考に顧客を書くかは、明示されていない。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-g-gap",
+      "status": "open",
+      "text": "顧客Gでは、全日で付けた時間と、相手が欲しい作業分がずれている。進行役の見立てでは、主因は全日請求である。原因の確定ではない。",
+      "by": "person:chair",
+      "confidence": "medium"
+    },
+    {
+      "id": "c-g-not-performance",
+      "status": "announced",
+      "text": "時間差の問い合わせの目的は、請求先と、顧客Gの遅れの原因である。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-g-may-ask",
+      "status": "intent",
+      "text": "進行役と参加者Tは、一部の人へ、応答の遅れと、待ち行列が空だった長さを聞くかもしれない。",
+      "by": "person:chair",
+      "confidence": "high",
+      "limit": "may。全員へ聞くとは決まっていない。"
+    },
+    {
+      "id": "c-gmed",
+      "status": "fact",
+      "text": "案件G医では、訓練されていない医師の集団が付き、このチームが医療側の相手へ案件を長く説明した。参加者Uが進行役へそう話していた。",
+      "by": "person:u",
+      "reported_by": "person:chair",
+      "confidence": "medium",
+      "limit": "説明した人の範囲は、その案件の人々、まで。個人は特定しない。"
+    },
+    {
+      "id": "c-gmed-followup",
+      "status": "commitment",
+      "text": "進行役は、その説明時間を参加者Uと後で確認する。相手側が時間の理由を知る必要がある、と言った。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-training-gap-leaning",
+      "status": "open",
+      "text": "他チームの訓練不足を、このチームが埋めた時間は、たぶんこのチームに載せるべきではない、と進行役は見た。行き先は決まっていない。",
+      "by": "person:chair",
+      "confidence": "high",
+      "limit": "probably。詰めている途中、と言った。"
+    },
+    {
+      "id": "c-historical-reclass",
+      "status": "open",
+      "text": "顧客Gに既に付いた過去の時間を、どこへ付け替えるかは決まっていない。今しているのは情報集めである。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-production-undefined",
+      "status": "open",
+      "text": "生産時間の定義は無い。待ち、手空き、頼まれた案作り、以外の境界は示されていない。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-unasked-work",
+      "status": "open",
+      "text": "頼まれていない自発の作業を、どこへ付けるかは話していない。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-training-allotment",
+      "status": "open",
+      "text": "相手側が認める、割り当てられた研修時間を、新しい規則のどこへ付けるかは決まっていない。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-redesign-intent",
+      "status": "intent",
+      "text": "進行役は、来週、参加者Eにトラッカーの作り直しを頼むつもりである。",
+      "by": "person:chair",
+      "confidence": "medium",
+      "limit": "依頼の予告である。相手の受諾は無い。来週の絶対日は不明。出席したかも不明。"
+    },
+    {
+      "id": "c-tab-fix",
+      "status": "commitment",
+      "text": "進行役は、検証が壊れて不安になり消したタブを、その日のうちに直すと言った。",
+      "by": "person:chair",
+      "confidence": "high",
+      "limit": "その日は会議日基準。会議日は不明。"
+    },
+    {
+      "id": "c-tab-no-fte",
+      "status": "decided",
+      "text": "そのタブの人を、顧客Pへ全日で入れる予定は取りやめた。本人が細かく入れる。",
+      "by": "person:chair",
+      "confidence": "medium",
+      "limit": "タブの人を参加者Aと同一視する読みは c-tab-attribution。"
+    },
+    {
+      "id": "c-tab-attribution",
+      "status": "ambiguous",
+      "text": "タブが無いかと聞き、顧客Pへ細かく入れる人は、呼びかけの上では参加者Aである。話者の切れ目は自動文字起こしで曖昧である。",
+      "confidence": "low"
+    },
+    {
+      "id": "c-fill-in-abandoned",
+      "status": "ambiguous",
+      "text": "進行役は、何かを埋める、と言いかけて止め、全日請求をやめる話へ移った。何を埋めるつもりだったかは不明。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-weekly",
+      "status": "commitment",
+      "text": "この会は週1でカレンダーにある。進行役は、これからその週1をほぼ守ると言った。",
+      "by": "person:chair",
+      "confidence": "medium",
+      "limit": "ほぼ、が付いている。これまで守っていなかった、とは明示していない。"
+    },
+    {
+      "id": "c-lds-optional",
+      "status": "announced",
+      "text": "班Lのこの会への参加は任意である。話す内容が、その班にあまり効かない、と進行役が理由を言った。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-k-stayed",
+      "status": "fact",
+      "text": "参加者Kは、この回は残って聞く、と言った。進行役はそれを受けた。",
+      "by": "person:k",
+      "confidence": "high"
+    },
+    {
+      "id": "c-they",
+      "status": "ambiguous",
+      "text": "作業分だけを請求したい、と言った相手が誰かは、役職名では出ていない。話題は顧客Gの時間差である。",
+      "confidence": "medium"
+    },
+    {
+      "id": "c-example-project",
+      "status": "ambiguous",
+      "text": "全日請求の説明に出た案件名は、例えかもしれない。実在するか、顧客Gの配下かは不明。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-prior-place",
+      "status": "ambiguous",
+      "text": "多くの人が参加者Jを知る、と言った場所の種類は不明。本人の経歴の顧客列とは、この文字起こしでは結びついていない。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-team-l-token",
+      "status": "ambiguous",
+      "text": "班Lの略称の意味は、会議では説明されていない。展開しない。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-dates",
+      "status": "ambiguous",
+      "text": "会議日は不明である。したがって昨日、当日、来週、11月、昨年10月、冗談の翌年は、暦へ固定しない。",
+      "confidence": "high"
+    },
+    {
+      "id": "c-hallway",
+      "status": "ambiguous",
+      "text": "発言者Qは、第三者Xと自分は同じ案件ではない、二人はチームにいる、顧客Pの廊下の向こうで顔を合わせる、と言ったように聞こえる。二人の誰か、第三者Xの実在、話者の境界は固定しない。",
+      "by": "person:q",
+      "confidence": "low"
+    },
+    {
+      "id": "c-n-arrived",
+      "status": "fact",
+      "text": "参加者Nが終盤に来た、と進行役が見た。その人の発言は無い。",
+      "by": "person:chair",
+      "confidence": "medium"
+    },
+    {
+      "id": "c-prod-token",
+      "status": "ambiguous",
+      "text": "閉会のとき、本番の時間を指す語の一部が聞き取れない。決定ではない。早く終える、という意図だけが読める。",
+      "by": "person:chair",
+      "confidence": "low"
+    },
+    {
+      "id": "c-joke-year",
+      "status": "aside",
+      "text": "細かさが翌年の口癖になる、という冗談があった。会議年の証拠には使わない。",
+      "by": "person:chair",
+      "confidence": "high"
+    },
+    {
+      "id": "c-video",
+      "status": "aside",
+      "text": "参加者Kが、ある作業のとき短い動画を出した、という雑談があった。一部の語は聞き取れない。決定には使わない。",
+      "confidence": "low"
+    },
+    {
+      "id": "c-j-bio",
+      "status": "biographical",
+      "text": "参加者Jは、雇用主に2024年4月からいる。参加者Mと同時期に入った。最初の上長は参加者A。案件Sのあと、ある言語の品質確認をした。終了後、顧客Apへ短期間借り出された。次いで顧客Gへ少し行き、昨年10月に顧客Mへ戻って品質リードになり、方針リードとして案件SIを担当した。今は顧客Pを、その言語の需要のため支援する。北米の一地域にいて、出身は別の地域である。",
+      "by": "person:j",
+      "confidence": "high",
+      "limit": "昨年10月の年は、会議年が不明なので固定しない。品質確認は聞き取りの修復を含む。"
+    },
+    {
+      "id": "c-k-bio",
+      "status": "biographical",
+      "text": "参加者Kは、北米の一地域にいる。言語モデル実務の責任者で、雇用主には、ある年の1月で3年になる。安全の案件を率い、複数言語の案件にも相談に乗る。専門は、ある言語の言語学である。このチームには、ときどき現れる、と言った。",
+      "by": "person:k",
+      "confidence": "high",
+      "limit": "地域、言語、在籍の起点年は、識別を抑えるため具体名を保存しない。役割と班Lとの結びは残す。"
+    },
+    {
+      "id": "c-asr",
+      "status": "asr-repair",
+      "text": "請求の動詞、中核拠点の略、未配属、品質確認、参加者Tの補足の出だしは、別の英語に聞こえた。意味に直して記録した。元の誤変換は保存しない。",
+      "confidence": "medium",
+      "repairs": [
+        "請求の動詞が、作る、または埋める、に近い音だった箇所を、請求として読んだ",
+        "中核拠点の略が、別の三文字に聞こえた箇所を、center of excellence として読んだ",
+        "未配属が、否定の別語に聞こえた箇所を、unallocated として読んだ",
+        "品質確認が、別の短い語に聞こえた箇所を、QA として読んだ",
+        "備考の補足の出だしは崩れていた。直後に進行役が参加者Tへ礼を言ったので、話者は参加者Tとした"
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "person:chair", "rel": "runs", "to": "meeting:weekly-001"},
+    {"from": "person:chair", "rel": "produces", "to": "artifact:report"},
+    {"from": "person:chair", "rel": "owns_rules_for", "to": "artifact:tracker", "note": "当面の入力規則をこの会で命じた。作り直しは参加者Eへ頼む予定。"},
+    {"from": "artifact:report", "rel": "splits_hours_between", "to": "org:coe"},
+    {"from": "artifact:report", "rel": "splits_hours_between", "to": "concept:production"},
+    {"from": "meeting:weekly-001", "rel": "optional_for", "to": "team:l"},
+    {"from": "person:k", "rel": "member_of", "to": "team:l"},
+    {"from": "person:k", "rel": "attended_as_listener", "to": "meeting:weekly-001"},
+    {"from": "person:k", "rel": "leads_practice", "to": "org:employer", "note": "言語モデル実務。"},
+    {"from": "person:j", "rel": "welcomed_into", "to": "meeting:weekly-001"},
+    {"from": "person:j", "rel": "employed_by", "to": "org:employer", "since": "2024-04"},
+    {"from": "person:m", "rel": "joined_with", "to": "person:j", "note": "出席は不明。"},
+    {"from": "person:a", "rel": "was_first_manager_of", "to": "person:j"},
+    {"from": "person:j", "rel": "previously_on", "to": "project:s"},
+    {"from": "person:j", "rel": "borrowed_to", "to": "account:ap", "note": "短期間。本籍ではない。"},
+    {"from": "person:j", "rel": "previously_on", "to": "account:g"},
+    {"from": "person:j", "rel": "previously_on", "to": "account:m"},
+    {"from": "person:j", "rel": "led_policy_on", "to": "project:si"},
+    {"from": "project:si", "rel": "under", "to": "account:m"},
+    {"from": "person:chair", "rel": "previously_worked_with", "to": "person:j", "on": "account:m"},
+    {"from": "person:j", "rel": "now_supports", "to": "account:p", "reason": "ある言語の需要"},
+    {"from": "ref:prior-place", "rel": "unknown_link", "to": "person:j"},
+    {"from": "project:gmed", "rel": "under", "to": "account:g"},
+    {"from": "person:u", "rel": "reported_experience_on", "to": "project:gmed"},
+    {"from": "person:chair", "rel": "will_follow_up", "to": "person:u", "about": "c-gmed"},
+    {"from": "person:chair", "rel": "may_ask_with", "to": "person:t", "about": "c-g-gap"},
+    {"from": "person:t", "rel": "clarified", "to": "c-d-comment-account"},
+    {"from": "person:r", "rel": "confirmed", "to": "c-d-bench"},
+    {"from": "person:u", "rel": "confirmed", "to": "c-d-exception"},
+    {"from": "tag:bench", "rel": "maps_to", "to": "org:coe"},
+    {"from": "tag:other", "rel": "usually_maps_to", "to": "org:coe"},
+    {"from": "c-d-comment-account", "rel": "required_when", "to": "tag:bench"},
+    {"from": "c-d-exception", "rel": "exception_of", "to": "c-d-coe"},
+    {"from": "c-d-production", "rel": "supersedes_going_forward", "to": "c-past-fte"},
+    {"from": "c-d-granularity", "rel": "supersedes", "to": "c-past-granularity"},
+    {"from": "c-past-fte", "rel": "conflicts_with", "to": "c-other-side-ic", "on": "account:g"},
+    {"from": "c-g-gap", "rel": "about", "to": "account:g"},
+    {"from": "c-no-company-policy", "rel": "about", "to": "concept:cross-team"},
+    {"from": "person:chair", "rel": "intends_to_ask", "to": "person:e", "about": "artifact:tracker"},
+    {"from": "person:chair", "rel": "will_restore_tab_for", "to": "person:a", "note": "同一視は c-tab-attribution で曖昧。"},
+    {"from": "c-tab-no-fte", "rel": "applies_to", "to": "account:p"},
+    {"from": "person:q", "rel": "does_not_yet_know", "to": "person:j"},
+    {"from": "person:q", "rel": "not_same_project_as", "to": "person:x", "note": "音声が曖昧。"},
+    {"from": "person:n", "rel": "arrived_late", "to": "meeting:weekly-001"},
+    {"from": "project:example", "rel": "unknown_link", "to": "concept:billing-fte"},
+    {"from": "c-training-gap-leaning", "rel": "illustrated_by", "to": "c-gmed"},
+    {"from": "c-historical-reclass", "rel": "blocked_by", "to": "c-g-may-ask"}
+  ]
+}
